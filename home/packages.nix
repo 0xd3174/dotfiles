@@ -1,8 +1,6 @@
 { inputs, pkgs, constants, ... }:
 
 {
-
-
   home.packages = with pkgs; [
     ##############
     ### System ###
@@ -25,7 +23,6 @@
     ############
 
     helix # Terminal code editor
-    rtk # LLM token proxy
 
     ###############
     ### Larping ###
@@ -45,15 +42,12 @@
     mihomo # Vless compatible proxy utilities
 
     brave-origin # Browser
-    inputs.helium-browser.packages.${pkgs.system}.default # Browser
-    obsidian # MD Notes
+    inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default # Browser
     xournalpp # Handwritten Notes
 
     #######################
     ### University Slop ###
     #######################
-
-    #winboat # Run windows app like native
 
     zotero # References manager
 
@@ -62,7 +56,5 @@
     restic # Backup utility
 
     onlyoffice-desktopeditors # Office suite
-
-    claude-code
   ];
 }

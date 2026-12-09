@@ -32,4 +32,3 @@ in
     "starship/starship.toml".source = symlink "${dotfiles}/starship/starship.toml";
   };
 }
-

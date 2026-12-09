@@ -205,6 +205,9 @@ binds {
     Mod+O repeat=false hotkey-overlay-title="🗂️ Workspace · Overview" {
         toggle-overview
     }
+    Mod+Tab repeat=false hotkey-overlay-title="🪟 Window · Previous Window" {
+        focus-window-previous
+    }
     Mod+W repeat=false hotkey-overlay-title="🪟 Window · Close" {
         close-window
     }

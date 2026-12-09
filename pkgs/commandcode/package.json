@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "command-code": "^1.88.3"
+  },
+  "name": "commandcode",
+  "version": "1.88.3",
+  "bin": {
+    "cmd": "./bin/cmd",
+    "cmdc": "./bin/cmd",
+    "commandcode": "./bin/cmd",
+    "command-code": "./bin/cmd"
+  }
+}

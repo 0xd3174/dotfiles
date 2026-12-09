@@ -5,7 +5,12 @@
     ./hardware.nix
     ./undervolt.nix
     ./mihomo.nix
+    ./wireguard.nix
+
+    ./happ-nixos/happ-module.nix
   ];
+
+  services.happ.enable = true;
 
   ########################
   ### Low Level System ###
@@ -15,9 +20,9 @@
   boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.trusted-users = [ "root" "${constants.username}" ];
   nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
   nix.settings.extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-  nix.settings.stalled-download-timeout = 999999;
   nix.settings.connect-timeout = 60;
   nix.settings.download-attempts = 10;
 
@@ -26,7 +31,10 @@
   nix.gc.options = "--delete-older-than 30d";
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages = [ "electron-39.8.10" ];
+  nixpkgs.config.permittedInsecurePackages = [
+    "electron-39.8.10"
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
 
   security.polkit.enable = true;
 
@@ -45,7 +53,6 @@
 
   security.pki.caCertificateBlacklist = [
     "Comodo AAA Services root"
-    "emSign ECC Root CA - G3"
   ];
 
   ##################

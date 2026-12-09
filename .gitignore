@@ -1,6 +1,9 @@
 .antigravitycli
 .agents
+.commandcode
 *.pass
 *.secret
 dotfiles/micro/backups/
 dotfiles/micro/buffers/
+ansible/inventory.ini
+ansible/*.retry

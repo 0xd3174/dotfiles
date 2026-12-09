@@ -1,0 +1,214 @@
+{
+  "log": {
+    "loglevel": "info"
+  },
+  "inbounds": [
+    {
+      "tag": "all-in",
+      "port": 12701,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "network": "tcp,udp",
+        "followRedirect": true
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tproxy": "tproxy"
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["fakedns", "http", "tls", "quic"]
+      }
+    },
+    {
+      "tag": "dns-in",
+      "listen": "127.0.0.1",
+      "port": 53,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1",
+        "network": "tcp,udp"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "nl.123000777.xyz",
+            "port": 443,
+            "users": [
+              {
+                "id": "41da9764-1c2e-45a2-91cd-a2f7a7e83f5e",
+                "flow": "xtls-rprx-vision",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "nl.123000777.xyz",
+          "fingerprint": "firefox",
+          "publicKey": "yqwjfWKL6hcugv0e-VezWawXu5lc9qBlV7sWfMulXlU",
+          "shortId": "5388"
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "ForceIPv4"
+      }
+    },
+    {
+      "tag": "dns-out",
+      "protocol": "dns"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "IPOnDemand",
+    "rules": [
+      {
+        "ip": ["1.1.1.1", "1.0.0.1", "9.9.9.9", "149.112.112.112"],
+        "outboundTag": "direct"
+      },
+      {
+        "inboundTag": ["dns-in"],
+        "outboundTag": "dns-out"
+      },
+      {
+        "inboundTag": ["all-in"],
+        "balancerTag": "balancer-main"
+      }
+    ],
+    "balancers": [
+      {
+        "tag": "balancer-main",
+        "selector": ["proxy"],
+        "fallbackTag": "direct",
+        "strategy": {
+          "type": "leastPing"
+        }
+      }
+    ]
+  },
+  "observatory": {
+    "subjectSelector": ["proxy"],
+    "probeUrl": "https://www.google.com/generate_204",
+    "probeInterval": "1m",
+    "enableConcurrency": true
+  },
+  "dns": {
+    "hosts": {
+      "free.wifi.rt.ru": "10.8.0.27",
+      "free2.wifi.rt.ru": "10.8.0.27"
+    },
+    "servers": [
+      {
+        "address": "https://1.1.1.1/dns-query"
+      },
+      {
+        "address": "https://1.0.0.1/dns-query"
+      },
+      {
+        "address": "https://9.9.9.9/dns-query"
+      },
+      {
+        "address": "https://149.112.112.112/dns-query"
+      },
+      {
+        "address": "fakedns",
+        "domains": [
+          "ai.google.dev",
+          "alkalicore-pa.clients6.google.com",
+          "alkalimakersuite-pa.clients6.google.com",
+          "webchannel-alkalimakersuite-pa.clients6.google.com",
+          "cloudaicompanion.googleapis.com",
+          "cloudcode-pa.googleapis.com",
+          "daily-cloudcode-pa.googleapis.com",
+          "notebooklm-pa.googleapis.com",
+          "notebooklm.googleapis.com",
+          "antigravity-pa.googleapis.com",
+          "antigravity.googleapis.com",
+          "gemini.google",
+          "deepmind.google",
+          "antigravity-unleash.goog",
+          "antigravity.google",
+          "opal.google",
+          "labs.google",
+          "generativeai.google",
+          "jules.google",
+          "ai.studio",
+          "notebooklm.google",
+          "deepmind.com",
+          "gemini.google.com",
+          "labs.google.com",
+          "aistudio.google.com",
+          "notebooklm.google.com",
+          "makersuite.google.com",
+          "jules.google.com",
+          "robinfrontend-pa.googleapis.com",
+          "bard.google.com",
+          "aisandbox-pa.googleapis.com",
+          "aicode.googleapis.com",
+          "aida.googleapis.com",
+          "proactivebackend-pa.googleapis.com",
+          "opal.google.com",
+          "generativelanguage.googleapis.com",
+          "geller-pa.googleapis.com",
+          "stitch.withgoogle.com"
+        ]
+      },
+      {
+        "address": "fakedns",
+        "domains": [
+          "geosite:telegram",
+          "geosite:anime",
+          "geosite:block",
+          "geosite:geoblock",
+          "geosite:news",
+          "geosite:porn",
+          "geosite:meta",
+          "geosite:tiktok",
+          "geosite:twitter",
+          "geosite:hdrezka",
+          "geosite:youtube",
+       	  "nixos.org",
+          "2ip.io",
+          "metafy.gg",
+          "gtnh.miraheze.org",
+          "whatismyipaddress.com",
+          "xtls.github.io"
+        ]
+      },
+      {
+        "address": "77.88.8.8",
+        "domains": ["google.com", "vtb.ru", "geosite:russia-outside"]
+      }
+    ],
+    "queryStrategy": "UseIPv4"
+  },
+  "geodata": {
+    "cron": "0 5 * * 1",
+    "outbound": "direct",
+    "assets": [
+      {
+        "url": "https://github.com/itdoginfo/allow-domains/releases/latest/download/geosite.dat",
+        "file": "geosite.dat"
+      }
+    ]
+  },
+  "fakedns": {
+    "ipPool": "198.18.0.0/15",
+    "poolSize": 65535
+  }
+}
